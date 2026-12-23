@@ -24,3 +24,10 @@ button,.actions a{font:600 .95rem system-ui,sans-serif;padding:11px 14px;border:
 .view .stage{position:static;align-self:center}
 .view .stage canvas{width:min(94vw,75vh);max-width:none}
 @media(max-width:760px){main{grid-template-columns:minmax(0,1fr);padding:12px}.stage{position:static}}
+.doc,.guide{display:block;max-width:760px;margin:20px auto;padding:8px 22px 18px;background:#fff8e7;color:#26332f;border-radius:14px;overflow-wrap:anywhere}
+.doc a{color:#9b1b28}
+.doc h2{margin:22px 0 6px}
+.site-footer{text-align:center;padding:18px 12px 26px}
+.site-footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 20px}
+.site-footer a{color:#ffd97a;padding:4px 0}
+@media(max-width:800px){.doc,.guide{margin:16px 12px}}
