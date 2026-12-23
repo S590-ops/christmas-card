@@ -1,49 +1,34 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Christmas Card Maker</title>
-<meta name="description" content="Make and share an animated Christmas greeting card.">
-<meta property="og:title" content="A Christmas card for you">
-<meta property="og:description" content="Open your animated greeting card.">
-<link href="https://fonts.googleapis.com/css2?family=Berkshire+Swash&family=Mukta:wght@400;600&display=swap" rel="stylesheet">
+<script>if(/[?&]d=/.test(location.search))document.documentElement.className='view'</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Berkshire+Swash&family=Great+Vibes&family=Lobster&family=Mountains+of+Christmas:wght@700&family=Pacifico&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<header class="maker"><h1>Christmas Card Maker</h1><p>Pick a design, write your wishes, send the link.</p></header>
 <main>
-<section class="card" aria-live="polite">
-  <canvas id="snow" aria-hidden="true"></canvas>
-  <div class="string" id="lights" aria-hidden="true"></div>
-  <h2 id="pName"></h2>
-  <svg viewBox="0 0 200 230" role="img" aria-label="Decorated Christmas tree">
-    <path class="star" d="M100 4l7 15 16 2-12 11 3 16-14-8-14 8 3-16-12-11 16-2z"/>
-    <rect x="88" y="190" width="24" height="30" fill="#7a4a2b"/>
-    <path class="tier" style="animation-delay:.4s" d="M100 35L148 95H52Z" fill="#35986a"/>
-    <path class="tier" style="animation-delay:.2s" d="M100 65L166 145H34Z" fill="#277f57"/>
-    <path class="tier" d="M100 100L188 198H12Z" fill="#1c6847"/>
-    <g id="bulbs"></g>
-    <ellipse cx="100" cy="222" rx="90" ry="7" fill="#f4f8ff"/>
-  </svg>
-  <p id="pMsg"></p>
-  <p id="pFrom"></p>
-</section>
-
-<form id="form">
-  <h1>Make a Christmas card</h1>
-  <label>Recipient’s name<input id="n" maxlength="40" placeholder="Priya"></label>
-  <label>Your message<textarea id="m" rows="4" maxlength="220">Wishing you a Christmas full of warmth, laughter and sweet surprises.</textarea></label>
-  <label>From<input id="f" maxlength="40" placeholder="Your name"></label>
-  <button type="submit">Create share link</button>
-  <div id="result" hidden>
-    <label>Your card’s link<input id="link" readonly></label>
-    <p id="status" role="status"></p>
-    <button type="button" id="copy">Copy link</button>
-    <a class="btn" id="wa" target="_blank" rel="noopener">Send on WhatsApp</a>
-    <button type="button" id="native">More sharing options</button>
-  </div>
-</form>
-<div id="own"><button type="button" id="make">Make your own card</button></div>
+  <section class="stage">
+    <canvas id="card" width="2160" height="2700" role="img"></canvas>
+  </section>
+  <section class="maker panel">
+    <label>Recipient’s name<input id="to" maxlength="30" placeholder="Priya"></label>
+    <label>Your name<input id="from" maxlength="30" placeholder="Rahul"></label>
+    <label>Your message<textarea id="msg" rows="4" maxlength="220"></textarea></label>
+    <div class="row"><h2>Choose a design</h2><button id="new" type="button">New card</button></div>
+    <div id="designs"></div>
+    <label>Card link<input id="link" readonly></label>
+    <div class="actions">
+      <button id="copy" type="button">Copy link</button>
+      <a id="wa" target="_blank" rel="noopener">Share on WhatsApp</a>
+      <button id="png" type="button">Download PNG</button>
+    </div>
+    <p id="status" aria-live="polite"></p>
+  </section>
 </main>
 <script src="script.js"></script>
 </body>
